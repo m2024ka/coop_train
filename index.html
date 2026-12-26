@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F97316" />
+  <title>โครงการประเมินผลการปฐมนิเทศสมาชิกใหม่ ประจำปี 2570</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --primary:#F97316; --secondary:#FFF7ED; --accent:#C2410C; --text:#1E293B; }
+    * { box-sizing:border-box; }
+    body { font-family:"Sarabun",sans-serif; color:var(--text); background:#FFFDFC; }
+    .step-dot { transition:.25s ease; }
+    .step-dot.active { background:var(--primary); color:white; box-shadow:0 0 0 4px #FED7AA; }
+    .step-dot.done { background:#22C55E; color:white; }
+    .card { background:white; border:1px solid #FED7AA; border-radius:1rem; box-shadow:0 10px 30px rgba(194,65,12,.06); }
+    .answer { transition:.18s ease; }
+    .answer:hover { border-color:#FB923C; background:#FFF7ED; }
+    .answer.selected { border-color:#F97316; background:#FFF7ED; box-shadow:0 0 0 2px #FDBA74 inset; }
+    .certificate { width:210mm; min-height:297mm; margin:auto; padding:18mm 19mm 14mm; background:white; color:#1E293B; position:relative; }
+    .certificate::before { content:""; position:absolute; inset:10mm; border:1.5px solid #C2410C; pointer-events:none; }
+    .certificate::after { content:""; position:absolute; inset:13mm; border:.5px solid #FDBA74; pointer-events:none; }
+    @media (max-width:640px) {
+      .certificate { width:100%; min-height:auto; padding:28px 20px 24px; }
+    }
+    @media print {
+      @page { size:A4 portrait; margin:0; }
+      body { background:white !important; }
+      body > *:not(#certificateView) { display:none !important; }
+      #certificateView { display:block !important; position:fixed; inset:0; background:white; z-index:9999; }
+      #certificateView .no-print { display:none !important; }
+      .certificate { width:210mm; height:297mm; min-height:297mm; padding:18mm 19mm 14mm; border:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-40 border-b border-orange-100 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div id="headerLogo" class="flex h-11 w-11 items-center justify-center rounded-full bg-orange-100 text-sm font-bold text-orange-700">
+          สหกรณ์
+        </div>
+        <div>
+          <p class="text-xs text-slate-500">สหกรณ์ออมทรัพย์โรงพยาบาลมหาราชนครราชสีมา จำกัด</p>
+          <p class="text-sm font-bold text-slate-800 md:text-base">ปฐมนิเทศสมาชิกใหม่ ประจำปี 2570</p>
+        </div>
+      </div>
+      <button id="printTop" type="button" class="no-print hidden rounded-lg border border-orange-200 px-3 py-2 text-sm font-semibold text-orange-700">พิมพ์ใบรับรอง</button>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-6 md:py-10">
+    <nav aria-label="ขั้นตอน" class="mb-6 flex items-center justify-center">
+      <div class="flex items-center">
+        <div class="step-item flex items-center" data-step="1"><span class="step-dot active flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">1</span><span class="ml-2 hidden text-sm font-semibold sm:inline">ลงทะเบียน</span></div>
+        <div class="mx-2 h-px w-8 bg-orange-200 sm:w-14"></div>
+        <div class="step-item flex items-center" data-step="2"><span class="step-dot flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">2</span><span class="ml-2 hidden text-sm font-semibold sm:inline">ศึกษาเนื้อหา</span></div>
+        <div class="mx-2 h-px w-8 bg-orange-200 sm:w-14"></div>
+        <div class="step-item flex items-center" data-step="3"><span class="step-dot flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">3</span><span class="ml-2 hidden text-sm font-semibold sm:inline">ทำแบบทดสอบ</span></div>
+        <div class="mx-2 h-px w-8 bg-orange-200 sm:w-14"></div>
+        <div class="step-item flex items-center" data-step="4"><span class="step-dot flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">4</span><span class="ml-2 hidden text-sm font-semibold sm:inline">ผลและใบรับรอง</span></div>
+      </div>
+    </nav>
+
+    <section id="registrationView" class="view">
+      <div class="mx-auto max-w-2xl">
+        <div class="mb-6 text-center">
+          <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full border-4 border-orange-100 bg-orange-50 text-orange-700">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="M8 12h8M12 8v8"/><path d="m8.5 9.5 7 5M15.5 9.5l-7 5"/></svg>
+          </div>
+          <h1 class="text-2xl font-bold text-slate-900 md:text-3xl">ลงทะเบียนเข้าสู่ระบบ</h1>
+          <p class="mt-2 text-sm text-slate-600 md:text-base">โครงการประเมินผลการปฐมนิเทศเจ้าหน้าที่ทั่วไป เพื่อรับเข้าเป็นสมาชิกสหกรณ์ออมทรัพย์โรงพยาบาลมหาราชนครราชสีมา จำกัด ประจำปี 2570</p>
+        </div>
+        <form id="registrationForm" class="card p-5 md:p-8">
+          <div class="mb-5 rounded-xl bg-orange-50 p-4 text-sm leading-6 text-slate-700">
+            กรุณากรอกข้อมูลให้ครบถ้วนเพื่อใช้ระบุผู้เข้าร่วมการประเมิน ผลการทดสอบและใบรับรองจะถูกสร้างจากข้อมูลในหน้านี้
+          </div>
+          <div class="grid gap-5 md:grid-cols-2">
+            <label class="block"><span class="mb-2 block text-sm font-semibold">คำนำหน้าชื่อ <b class="text-orange-600">*</b></span>
+              <select id="titleName" required class="w-full rounded-lg border border-slate-300 px-3 py-3 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100">
+                <option value="">เลือกคำนำหน้า</option><option>นาย</option><option>นาง</option><option>นางสาว</option><option>อื่นๆ</option>
+              </select>
+            </label>
+            <label class="block"><span class="mb-2 block text-sm font-semibold">ชื่อ - นามสกุล <b class="text-orange-600">*</b></span>
+              <input id="fullName" type="text" required autocomplete="name" placeholder="เช่น สมชาย ใจดี" class="w-full rounded-lg border border-slate-300 px-3 py-3 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100" />
+            </label>
+            <label class="block"><span class="mb-2 block text-sm font-semibold">รหัสพนักงาน / เลขประจำตัวเจ้าหน้าที่ <b class="text-orange-600">*</b></span>
+              <input id="employeeId" type="text" required placeholder="กรอกรหัสประจำตัว" class="w-full rounded-lg border border-slate-300 px-3 py-3 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100" />
+            </label>
+            <label class="block"><span class="mb-2 block text-sm font-semibold">หน่วยงาน / แผนก <b class="text-orange-600">*</b></span>
+              <input id="department" type="text" required placeholder="เช่น แผนกเวชระเบียน" class="w-full rounded-lg border border-slate-300 px-3 py-3 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100" />
+            </label>
+            <label class="block md:col-span-2"><span class="mb-2 block text-sm font-semibold">เบอร์โทรศัพท์ติดต่อ <b class="text-orange-600">*</b></span>
+              <input id="phone" type="tel" required inputmode="tel" pattern="[0-9]{9,10}" placeholder="กรอกหมายเลข 9-10 หลัก" class="w-full rounded-lg border border-slate-300 px-3 py-3 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100" />
+            </label>
+          </div>
+          <button type="submit" class="mt-6 w-full rounded-lg bg-orange-500 px-5 py-3.5 font-bold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-600">เข้าสู่ส่วนศึกษาเนื้อหา</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="learningView" class="view hidden">
+      <div class="mb-6">
+        <p class="mb-1 text-sm font-semibold text-orange-600">ส่วนที่ 2</p>
+        <h1 class="text-2xl font-bold md:text-3xl">สรุปสาระสำคัญเกี่ยวกับการให้เงินกู้</h1>
+        <p class="mt-2 text-slate-600">เนื้อหาอ้างอิงระเบียบสหกรณ์ออมทรัพย์โรงพยาบาลมหาราชนครราชสีมา จำกัด ว่าด้วยการให้เงินกู้แก่สมาชิกและดอกเบี้ยเงินกู้ พ.ศ. 2570</p>
+      </div>
+      <div class="mb-6 flex flex-wrap gap-3">
+        <a href="loan_2570.pdf" target="_blank" class="rounded-lg border border-orange-300 bg-white px-4 py-2.5 text-sm font-bold text-orange-700 hover:bg-orange-50">เปิดเอกสารต้นฉบับ</a>
+        <a href="loan_2570.pdf" download class="rounded-lg bg-slate-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-700">ดาวน์โหลด PDF</a>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="card p-5"><h2 class="mb-3 text-lg font-bold text-orange-700">1. คุณสมบัติและข้อกำหนดทั่วไป</h2><ul class="list-disc space-y-2 pl-5 text-sm leading-6"><li>ระเบียบมีผลบังคับตั้งแต่ 1 มกราคม 2570</li><li>สหกรณ์ให้เงินกู้เฉพาะสมาชิกที่ชำระค่าหุ้น หรือสมาชิกที่โอนย้ายเท่านั้น</li><li>ไม่อนุญาตให้กู้เพื่อการสุรุ่ยสุร่ายหรือเก็งกำไร</li><li>เงินกู้สามัญหรือพิเศษต้องมีทุนเรือนหุ้นไม่น้อยกว่า 20% ของวงเงินกู้</li><li>สมาชิกค้างค่าหุ้นหรืองวดเงินกู้ต้องชำระให้ครบก่อนจึงรับพิจารณาคำขอกู้</li></ul></article>
+        <article class="card p-5"><h2 class="mb-3 text-lg font-bold text-orange-700">2. ประเภทเงินกู้</h2><div class="space-y-3 text-sm leading-6"><p><b>เงินกู้ฉุกเฉิน:</b> ฉุกเฉิน หมุนเวียน เงินปันผล และทำประกันชีวิต/ฌาปนกิจสงเคราะห์</p><p><b>เงินกู้สามัญ:</b> ไม่มีผู้ค้ำ บุคคลค้ำประกัน พัฒนาชีวิต ส่งเสริมผู้ค้ำประกัน สภาพคล่อง และรวมหนี้</p><p><b>เงินกู้พิเศษ:</b> เช่น เคหะสถาน ยานพาหนะ และการลงทุนประกอบอาชีพ</p></div></article>
+        <article class="card p-5"><h2 class="mb-3 text-lg font-bold text-orange-700">3. วงเงินและระยะเวลาเด่น</h2><ul class="list-disc space-y-2 pl-5 text-sm leading-6"><li>เงินกู้ฉุกเฉินทั่วไป: 2 เท่าของเงินเดือน ไม่เกิน 100,000 บาท และไม่เกิน 90% ของทุนเรือนหุ้น</li><li>เงินกู้ฉุกเฉินเพื่อประกันชีวิต/ฌาปนกิจสงเคราะห์: ไม่เกิน 300,000 บาท</li><li>เงินกู้พิเศษ: ไม่เกิน 5,000,000 บาท หรือตามประเภทกลุ่มสมาชิก</li><li>ระยะชำระเงินกู้สูงสุดทั่วไป 360 งวด และเงินกู้พิเศษไถ่ถอน 480 งวด</li></ul></article>
+        <article class="card p-5"><h2 class="mb-3 text-lg font-bold text-orange-700">4. ดอกเบี้ย หลักประกัน และการชำระหนี้</h2><ul class="list-disc space-y-2 pl-5 text-sm leading-6"><li>ดอกเบี้ยไม่เกิน 15% ต่อปี โดยประกาศเป็นคราว และคำนวณรายวันตามเงินต้นคงเหลือ</li><li>เงินกู้ฉุกเฉินโดยทั่วไปไม่ต้องมีหลักประกันอื่นนอกหนังสือกู้</li><li>เงินกู้สามัญมีผู้ค้ำประกันตามกลุ่มและวงเงิน กำหนดไม่เกิน 5 คนต่อผู้กู้หนึ่งราย</li><li>เงินกู้พิเศษใช้ที่ดิน ห้องชุด หรือหลักทรัพย์ตามเกณฑ์ของสหกรณ์</li><li>เมื่อค้างชำระถึง 2 เดือนหรือผิดนัด 3 ครั้ง อาจเรียกคืนเงินกู้ทั้งจำนวนพร้อมดอกเบี้ยทันที</li></ul></article>
+      </div>
+      <div class="mt-6 rounded-xl border border-orange-200 bg-orange-50 p-5">
+        <label class="flex cursor-pointer items-start gap-3">
+          <input id="learnConfirm" type="checkbox" class="mt-1 h-5 w-5 accent-orange-500" />
+          <span class="font-semibold">ฉันศึกษาเนื้อหาครบถ้วนแล้ว และพร้อมทำแบบทดสอบ</span>
+        </label>
+        <button id="startQuiz" type="button" disabled class="mt-4 w-full rounded-lg bg-slate-300 px-5 py-3.5 font-bold text-white md:w-auto md:min-w-72">เริ่มทำแบบทดสอบ</button>
+      </div>
+    </section>
+
+    <section id="quizView" class="view hidden">
+      <div class="mb-5 flex items-end justify-between">
+        <div><p class="text-sm font-semibold text-orange-600">แบบทดสอบประเมินผล</p><h1 class="text-2xl font-bold">ข้อ <span id="questionNumber">1</span> จาก <span id="questionTotal">10</span></h1></div>
+        <div class="text-right"><span class="text-sm text-slate-500">เกณฑ์ผ่าน 80%</span><div class="mt-1 h-2 w-28 overflow-hidden rounded-full bg-orange-100"><div id="progressBar" class="h-full rounded-full bg-orange-500 transition-all" style="width:10%"></div></div></div>
+      </div>
+      <article class="card p-5 md:p-8">
+        <h2 id="questionText" class="mb-5 text-xl font-bold leading-8"></h2>
+        <div id="answers" class="grid gap-3"></div>
+        <div class="mt-6 flex justify-between">
+          <button id="prevQuestion" type="button" class="rounded-lg border border-slate-300 px-5 py-2.5 font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-40">ย้อนกลับ</button>
+          <button id="nextQuestion" type="button" class="rounded-lg bg-orange-500 px-6 py-2.5 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40" disabled>ข้อถัดไป</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="resultView" class="view hidden">
+      <div class="mx-auto max-w-2xl">
+        <article class="card p-6 text-center md:p-10">
+          <div id="resultIcon" class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full"></div>
+          <p id="resultLabel" class="mb-1 text-sm font-bold"></p>
+          <h1 id="resultTitle" class="text-2xl font-bold md:text-3xl"></h1>
+          <p class="mt-3 text-lg">คะแนนที่ได้ <b id="resultScore" class="text-3xl text-orange-600">0</b> / 10</p>
+          <p id="resultPercent" class="mt-1 text-slate-600"></p>
+          <div id="reviewSection" class="mt-6 hidden rounded-xl bg-orange-50 p-4 text-left">
+            <h2 class="mb-2 font-bold">จุดที่ควรทบทวน</h2>
+            <ul id="reviewList" class="list-disc space-y-1 pl-5 text-sm"></ul>
+          </div>
+          <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <button id="retryButton" type="button" class="hidden rounded-lg border border-orange-300 px-5 py-3 font-bold text-orange-700 hover:bg-orange-50">กลับไปทบทวนเนื้อหาและทำแบบทดสอบใหม่</button>
+            <button id="showCertificate" type="button" class="hidden rounded-lg bg-orange-500 px-5 py-3 font-bold text-white hover:bg-orange-600">พิมพ์เอกสารรับรอง (PDF / Print)</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="certificateView" class="view hidden">
+      <div class="no-print mb-4 flex justify-end gap-3">
+        <button id="backToResult" type="button" class="rounded-lg border border-slate-300 px-4 py-2 font-semibold">ย้อนกลับ</button>
+        <button type="button" onclick="window.print()" class="rounded-lg bg-orange-500 px-5 py-2 font-bold text-white">พิมพ์ / บันทึก PDF</button>
+      </div>
+      <article class="certificate">
+        <div class="relative z-10 text-center">
+          <img id="certificateLogo" src="logo.png" alt="โลโก้สหกรณ์" class="mx-auto mb-3 hidden h-24 w-24 object-contain" onload="this.classList.remove('hidden')" onerror="this.classList.add('hidden')" />
+          <h1 class="text-lg font-bold md:text-xl">สหกรณ์ออมทรัพย์โรงพยาบาลมหาราชนครราชสีมา จำกัด</h1>
+          <div class="mx-auto mt-5 h-px w-32 bg-orange-600"></div>
+          <p class="mt-7 text-sm font-semibold text-orange-700">หนังสือรับรองผลการศึกษาเรียนรู้</p>
+          <h2 class="mt-2 text-xl font-bold leading-9 md:text-2xl">หนังสือรับรองผลการศึกษาเรียนรู้และผ่านการประเมินผลการปฐมนิเทศสมาชิกใหม่ ประจำปี 2570</h2>
+          <div class="mx-auto mt-8 max-w-xl text-base leading-8 md:text-lg">
+            <p>ขอรับรองว่า</p>
+            <p class="mt-3 text-xl font-bold md:text-2xl" id="certName"></p>
+            <p class="mt-2">รหัสพนักงาน / เลขประจำตัว: <b id="certId"></b></p>
+            <p>หน่วยงาน / แผนก: <b id="certDepartment"></b></p>
+            <p class="mt-5">ได้ศึกษาเรียนรู้ระเบียบและหลักเกณฑ์ตามเอกสาร<br/><b>ระเบียบสหกรณ์ออมทรัพย์โรงพยาบาลมหาราชนครราชสีมา จำกัด</b><br/>ว่าด้วยการให้เงินกู้แก่สมาชิกและดอกเบี้ยเงินกู้ พ.ศ. 2570</p>
+            <p class="mt-3">และผ่านการประเมินผลเรียบร้อยแล้ว</p>
+            <p class="mt-2 font-bold">คะแนนที่ผ่าน: <span id="certScore"></span> / 10 (<span id="certPercent"></span>)</p>
+          </div>
+          <div class="mt-8 text-sm leading-6">
+            <p>วันที่ผ่านการประเมิน: <b id="certDate"></b></p>
+            <p>รหัสอ้างอิงใบรับรอง: <b id="certCode" class="text-orange-700"></b></p>
+          </div>
+          <div class="mx-auto mt-14 grid max-w-xl grid-cols-2 gap-12 text-sm">
+            <div><div class="h-16 border-b border-slate-400"></div><p class="mt-2 font-semibold">ลงชื่อผู้จัดการ</p><p class="text-slate-500">(เว้นที่สำหรับลายเซ็น)</p></div>
+            <div><div class="h-16 border-b border-slate-400"></div><p class="mt-2 font-semibold">ลงชื่อประธานกรรมการ</p><p class="text-slate-500">(เว้นที่สำหรับลายเซ็น)</p></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const participant = {};
+    let currentQuestion = 0;
+    let answers = [];
+    let quizQuestions = [];
+
+    const questions = [
+      {topic:"วันมีผลบังคับ", text:"ระเบียบว่าด้วยการให้เงินกู้แก่สมาชิกและดอกเบี้ยเงินกู้ พ.ศ. 2570 มีผลบังคับตั้งแต่วันที่ใด", options:["1 มกราคม 2569","1 มิถุนายน 2569","1 มกราคม 2570","11 พฤศจิกายน 2569"], answer:2},
+      {topic:"ประเภทเงินกู้", text:"ระเบียบกำหนดให้สหกรณ์ให้เงินกู้แก่สมาชิกกี่ประเภทหลัก", options:["2 ประเภท","3 ประเภท","4 ประเภท","5 ประเภท"], answer:1},
+      {topic:"วงเงินฉุกเฉิน", text:"เงินกู้เพื่อเหตุฉุกเฉินมีสิทธิกู้ได้สูงสุดเท่าใด", options:["2 เท่าของเงินเดือนแต่ไม่เกิน 50,000 บาท","2 เท่าของเงินเดือนแต่ไม่เกิน 100,000 บาท","3 เท่าของเงินเดือนแต่ไม่เกิน 150,000 บาท","เท่ากับเงินเดือนและไม่เกิน 100,000 บาท"], answer:1},
+      {topic:"ทุนเรือนหุ้น", text:"สมาชิกต้องมีทุนเรือนหุ้นร้อยละเท่าใดของวงเงินกู้สามัญทุกประเภทหรือเงินกู้พิเศษ", options:["10%","15%","20%","25%"], answer:2},
+      {topic:"สิทธิเงินกู้สามัญ", text:"สมาชิกกลุ่มข้าราชการ ลูกจ้างประจำ และเจ้าหน้าที่สหกรณ์ ที่เป็นสมาชิกเกิน 6 เดือน มีสิทธิเงินกู้สามัญสูงสุดเท่าใด", options:["80 เท่าของเงินเดือน ไม่เกิน 3,500,000 บาท","60 เท่าของเงินเดือน ไม่เกิน 2,500,000 บาท","50 เท่าของเงินเดือน ไม่เกิน 1,500,000 บาท","40 เท่าของเงินเดือน ไม่เกิน 1,000,000 บาท"], answer:0},
+      {topic:"ดอกเบี้ย", text:"อัตราดอกเบี้ยเงินกู้ของสหกรณ์กำหนดให้เรียกเก็บได้ไม่เกินเท่าใดต่อปี", options:["10%","12%","15%","18%"], answer:2},
+      {topic:"เงินกู้เงินปันผล", text:"เงินกู้เพื่อเหตุฉุกเฉินเงินปันผลกู้ได้ไม่เกินร้อยละเท่าใดของเงินปันผลที่ได้รับในปีที่ผ่านมา โดยไม่รวมเงินเฉลี่ยคืน", options:["30%","40%","50%","60%"], answer:2},
+      {topic:"วงเงินเงินกู้พิเศษ", text:"เงินกู้พิเศษทั่วไปมีวงเงินสูงสุดเท่าใด เว้นแต่กลุ่มพนักงานราชการและลูกจ้างชั่วคราวตามเงื่อนไขที่ระบุ", options:["2,500,000 บาท","3,500,000 บาท","5,000,000 บาท","10,000,000 บาท"], answer:2},
+      {topic:"หลักประกันฉุกเฉิน", text:"เงินกู้เพื่อเหตุฉุกเฉินนอกจากหนังสือกู้แล้ว โดยทั่วไปมีข้อกำหนดหลักประกันอย่างไร", options:["ต้องมีที่ดินค้ำประกัน","ต้องมีผู้ค้ำประกันอย่างน้อย 2 คน","ไม่ต้องมีหลักประกันอื่น","ต้องมีหลักทรัพย์จำนอง"], answer:2},
+      {topic:"อายุชำระหนี้", text:"กำหนดให้ส่งงวดเงินกู้เดือนสุดท้ายเมื่ออายุครบเท่าใด หรือเมื่อเกษียณอายุราชการ", options:["55 ปี","60 ปี","65 ปี","70 ปี"], answer:1}
+    ];
+
+    function setStep(step) {
+      document.querySelectorAll(".step-dot").forEach((dot, index) => {
+        dot.classList.remove("active","done");
+        if (index + 1 < step) dot.classList.add("done");
+        if (index + 1 === step) dot.classList.add("active");
+      });
+    }
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(view => view.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function shuffle(array) {
+      return array.map(value => ({value, sort:Math.random()})).sort((a,b)=>a.sort-b.sort).map(({value})=>value);
+    }
+    function prepareQuestions() {
+      quizQuestions = shuffle(questions).map(q => {
+        const indexed = q.options.map((text,index) => ({text,index}));
+        const randomized = shuffle(indexed);
+        return {...q, options:randomized.map(x=>x.text), answer:randomized.findIndex(x=>x.index===q.answer)};
+      });
+      answers = new Array(quizQuestions.length).fill(null);
+    }
+    function loadLogo() {
+      fetch("logo.png",{method:"HEAD"}).then(res=>{
+        if(res.ok) {
+          document.getElementById("headerLogo").innerHTML="";
+          const img=document.createElement("img");
+          img.src="logo.png"; img.alt="โลโก้สหกรณ์"; img.className="h-11 w-11 rounded-full object-contain";
+          document.getElementById("headerLogo").appendChild(img);
+        }
+      }).catch(()=>{});
+    }
+
+    document.getElementById("registrationForm").addEventListener("submit", event=>{
+      event.preventDefault();
+      participant.titleName=document.getElementById("titleName").value;
+      participant.fullName=document.getElementById("fullName").value.trim();
+      participant.employeeId=document.getElementById("employeeId").value.trim();
+      participant.department=document.getElementById("department").value.trim();
+      participant.phone=document.getElementById("phone").value.trim();
+      setStep(2); showView("learningView");
+    });
+
+    document.getElementById("learnConfirm").addEventListener("change", event=>{
+      const button=document.getElementById("startQuiz");
+      button.disabled=!event.target.checked;
+      button.className=event.target.checked
+        ? "mt-4 w-full rounded-lg bg-orange-500 px-5 py-3.5 font-bold text-white md:w-auto md:min-w-72"
+        : "mt-4 w-full rounded-lg bg-slate-300 px-5 py-3.5 font-bold text-white md:w-auto md:min-w-72";
+    });
+
+    document.getElementById("startQuiz").addEventListener("click",()=>{
+      prepareQuestions(); currentQuestion=0; setStep(3); showView("quizView"); renderQuestion();
+    });
+
+    function renderQuestion() {
+      const q=quizQuestions[currentQuestion];
+      document.getElementById("questionNumber").textContent=currentQuestion+1;
+      document.getElementById("questionTotal").textContent=quizQuestions.length;
+      document.getElementById("progressBar").style.width=((currentQuestion+1)/quizQuestions.length*100)+"%";
+      document.getElementById("questionText").textContent=q.text;
+      const container=document.getElementById("answers");
+      container.innerHTML="";
+      q.options.forEach((option,index)=>{
+        const button=document.createElement("button");
+        button.type="button"; button.className="answer w-full rounded-lg border border-slate-200 px-4 py-3 text-left";
+        if(answers[currentQuestion]===index) button.classList.add("selected");
+        button.innerHTML=`<span class="mr-3 inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">${String.fromCharCode(65+index)}</span>${option}`;
+        button.addEventListener("click",()=>{
+          answers[currentQuestion]=index;
+          container.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+          button.classList.add("selected");
+          document.getElementById("nextQuestion").disabled=false;
+        });
+        container.appendChild(button);
+      });
+      document.getElementById("prevQuestion").disabled=currentQuestion===0;
+      const next=document.getElementById("nextQuestion");
+      next.disabled=answers[currentQuestion]===null;
+      next.textContent=currentQuestion===quizQuestions.length-1?"ส่งคำตอบ":"ข้อถัดไป";
+    }
+    document.getElementById("prevQuestion").addEventListener("click",()=>{
+      if(currentQuestion>0){currentQuestion--;renderQuestion();}
+    });
+    document.getElementById("nextQuestion").addEventListener("click",()=>{
+      if(answers[currentQuestion]===null)return;
+      if(currentQuestion<quizQuestions.length-1){currentQuestion++;renderQuestion();}
+      else finishQuiz();
+    });
+
+    function finishQuiz() {
+      const score=quizQuestions.reduce((total,q,index)=>total+(answers[index]===q.answer?1:0),0);
+      const percent=Math.round(score/quizQuestions.length*100);
+      const passed=percent>=80;
+      participant.score=score; participant.percent=percent; participant.passed=passed;
+      participant.completedAt=new Date();
+      if(passed) {
+        participant.certificateCode=`MNRH-2570-${Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,"X")}`;
+      }
+      setStep(4); showView("resultView");
+      document.getElementById("resultScore").textContent=score;
+      document.getElementById("resultPercent").textContent=`คิดเป็น ${percent}% (${passed?"ผ่านเกณฑ์":"ยังไม่ผ่านเกณฑ์"})`;
+      document.getElementById("resultLabel").textContent=passed?"ผลการประเมิน: ผ่าน":"ผลการประเมิน: ยังไม่ผ่าน";
+      document.getElementById("resultLabel").className=`mb-1 text-sm font-bold ${passed?"text-green-600":"text-red-600"}`;
+      document.getElementById("resultTitle").textContent=passed?"ยินดีด้วย คุณผ่านการประเมิน":"ยังไม่ผ่านเกณฑ์การประเมิน";
+      document.getElementById("resultIcon").innerHTML=passed
+        ? '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>'
+        : '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg>';
+      document.getElementById("resultIcon").className=`mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full ${passed?"bg-green-100":"bg-red-100"}`;
+      document.getElementById("retryButton").classList.toggle("hidden",passed);
+      document.getElementById("showCertificate").classList.toggle("hidden",!passed);
+      document.getElementById("printTop").classList.toggle("hidden",!passed);
+      const wrong=quizQuestions.map((q,index)=>answers[index]!==q.answer?{topic:q.topic,text:q.text}:null).filter(Boolean);
+      const reviewSection=document.getElementById("reviewSection");
+      if(!passed && wrong.length){
+        reviewSection.classList.remove("hidden");
+        document.getElementById("reviewList").innerHTML=wrong.map(item=>`<li><b>${item.topic}:</b> ${item.text}</li>`).join("");
+      }else reviewSection.classList.add("hidden");
+
+      if(passed) submitToGoogleSheets();
+    }
+
+    document.getElementById("retryButton").addEventListener("click",()=>{
+      setStep(2); showView("learningView");
+    });
+    document.getElementById("showCertificate").addEventListener("click",()=>{
+      const now=participant.completedAt;
+      const thaiDate=new Intl.DateTimeFormat("th-TH",{dateStyle:"long",timeStyle:"medium"}).format(now);
+      const code=participant.certificateCode;
+      document.getElementById("certName").textContent=`${participant.titleName} ${participant.fullName}`;
+      document.getElementById("certId").textContent=participant.employeeId;
+      document.getElementById("certDepartment").textContent=participant.department;
+      document.getElementById("certScore").textContent=participant.score;
+      document.getElementById("certPercent").textContent=`${participant.percent}%`;
+      document.getElementById("certDate").textContent=thaiDate;
+      document.getElementById("certCode").textContent=code;
+      participant.certificateCode=code;
+      showView("certificateView");
+      document.getElementById("printTop").classList.remove("hidden");
+    });
+    document.getElementById("backToResult").addEventListener("click",()=>{
+      showView("resultView");
+    });
+    document.getElementById("printTop").addEventListener("click",()=>window.print());
+
+    // ตั้งค่าตัวแปร GOOGLE_SHEETS_WEBHOOK_URL จาก Apps Script Web App แล้ว uncomment บล็อก fetch ภายในฟังก์ชัน submitToGoogleSheets หากต้องการบันทึกผล
+    function submitToGoogleSheets() {
+      const GOOGLE_SHEETS_WEBHOOK_URL = "";
+      if(!GOOGLE_SHEETS_WEBHOOK_URL) return;
+      const payload={
+        datetime:participant.completedAt.toISOString(),
+        name:`${participant.titleName} ${participant.fullName}`,
+        employeeId:participant.employeeId,
+        department:participant.department,
+        phone:participant.phone,
+        score:participant.score,
+        percent:participant.percent,
+        status:participant.passed?"ผ่าน":"ไม่ผ่าน",
+        certificateCode:participant.certificateCode||""
+      };
+      /*
+      fetch(GOOGLE_SHEETS_WEBHOOK_URL,{
+        method:"POST",
+        mode:"no-cors",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(payload)
+      }).catch(error=>console.error("ไม่สามารถบันทึกผลไปยัง Google Sheets:",error));
+      */
+    }
+
+    loadLogo();
+  </script>
+</body>
+</html>
