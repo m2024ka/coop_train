@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F97316" />
-  <title>โครงการประเมินผลการปฐมนิเทศสมาชิกใหม่ ประจำปี 2570</title>
+  <title>โครงการประเมินผลการปฐมนิเทศสมาชิก สหกรณ์ออมทรพย์ รพ.ม.นม.จก. ประจำปี 2570</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -360,6 +360,7 @@
       showView("resultView");
     });
     document.getElementById("printTop").addEventListener("click",()=>window.print());
+    loadLogo();
 
     // ตั้งค่าตัวแปร GOOGLE_SHEETS_WEBHOOK_URL จาก Apps Script Web App แล้ว uncomment บล็อก fetch ภายในฟังก์ชัน submitToGoogleSheets หากต้องการบันทึกผล
     function submitToGoogleSheets() {
@@ -376,17 +377,14 @@
         status:participant.passed?"ผ่าน":"ไม่ผ่าน",
         certificateCode:participant.certificateCode||""
       };
-      /*
+      
       fetch(GOOGLE_SHEETS_WEBHOOK_URL,{
         method:"POST",
         mode:"no-cors",
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify(payload)
       }).catch(error=>console.error("ไม่สามารถบันทึกผลไปยัง Google Sheets:",error));
-      */
     }
-
-    loadLogo();
   </script>
 </body>
 </html>
