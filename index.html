@@ -178,8 +178,8 @@
           <div class="mx-auto mt-8 max-w-xl text-base leading-8 md:text-lg">
             <p>ขอรับรองว่า</p>
             <p class="mt-3 text-xl font-bold md:text-2xl" id="certName"></p>
-            <p class="mt-2">รหัสพนักงาน / เลขประจำตัว: <b id="certId"></b></p>
-            <p>หน่วยงาน / แผนก: <b id="certDepartment"></b></p>
+            <p class="mt-2">เลขสมาชิก : <b id="certId"></b></p>
+            <p>หน่วยงาน : <b id="certDepartment"></b></p>
             <p class="mt-5">ได้ศึกษาเรียนรู้ระเบียบและหลักเกณฑ์ตามเอกสาร<br/><b>ระเบียบสหกรณ์ออมทรัพย์โรงพยาบาลมหาราชนครราชสีมา จำกัด</b><br/>ว่าด้วยการให้เงินกู้แก่สมาชิกและดอกเบี้ยเงินกู้ พ.ศ. 2570</p>
             <p class="mt-3">และผ่านการประเมินผลเรียบร้อยแล้ว</p>
             <p class="mt-2 font-bold">คะแนนที่ผ่าน: <span id="certScore"></span> / 10 (<span id="certPercent"></span>)</p>
@@ -371,7 +371,7 @@
 
     // ตั้งค่า GOOGLE_SHEETS_WEBHOOK_URL จาก Apps Script Web App เพื่อเปิดการส่งผล
     function submitToGoogleSheets() {
-      const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby2nCWqw0GCMcN2k7tWMLtL0U-5lg5_VHbWA-chymBkb0jypEWPl6cvaHNXBK9vjnu-ow/exec";
+      const GOOGLE_SHEETS_WEBHOOK_URL ="https://script.google.com/macros/s/AKfycbwEa7-7K1P9EwmiSWTfSzXAqiWW-yDz3Z7r9IjugLheN6SLio_P6K_7t7o2QBOO3BFKhA/exec";
       if(!GOOGLE_SHEETS_WEBHOOK_URL) return;
       const payload={
         datetime:participant.completedAt.toISOString(),
