@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F97316" />
-  <title>โครงการประเมินผลการปฐมนิเทศสมาชิก สหกรณ์ออมทรพย์ รพ.ม.นม.จก. ประจำปี 2570</title>
+  <title>โครงการประเมินผลการปฐมนิเทศสมาชิก สหกรณ์ออมทรัพย์โรงพยาบาลมหาราชนครราชสีมา จำกัด ประจำปี 2570</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,8 +29,9 @@
     @media print {
       @page { size:A4 portrait; margin:0; }
       body { background:white !important; }
-      body > *:not(#certificateView) { display:none !important; }
-      #certificateView { display:block !important; position:fixed; inset:0; background:white; z-index:9999; }
+      body * { visibility:hidden !important; }
+      #certificateView, #certificateView * { visibility:visible !important; }
+      #certificateView { display:block !important; position:absolute; inset:0; width:210mm; background:white; z-index:9999; }
       #certificateView .no-print { display:none !important; }
       .certificate { width:210mm; height:297mm; min-height:297mm; padding:18mm 19mm 14mm; border:none; }
     }
@@ -115,7 +116,7 @@
       <div class="grid gap-4 md:grid-cols-2">
         <article class="card p-5"><h2 class="mb-3 text-lg font-bold text-orange-700">1. คุณสมบัติและข้อกำหนดทั่วไป</h2><ul class="list-disc space-y-2 pl-5 text-sm leading-6"><li>ระเบียบมีผลบังคับตั้งแต่ 1 มกราคม 2570</li><li>สหกรณ์ให้เงินกู้เฉพาะสมาชิกที่ชำระค่าหุ้น หรือสมาชิกที่โอนย้ายเท่านั้น</li><li>ไม่อนุญาตให้กู้เพื่อการสุรุ่ยสุร่ายหรือเก็งกำไร</li><li>เงินกู้สามัญหรือพิเศษต้องมีทุนเรือนหุ้นไม่น้อยกว่า 20% ของวงเงินกู้</li><li>สมาชิกค้างค่าหุ้นหรืองวดเงินกู้ต้องชำระให้ครบก่อนจึงรับพิจารณาคำขอกู้</li></ul></article>
         <article class="card p-5"><h2 class="mb-3 text-lg font-bold text-orange-700">2. ประเภทเงินกู้</h2><div class="space-y-3 text-sm leading-6"><p><b>เงินกู้ฉุกเฉิน:</b> ฉุกเฉิน หมุนเวียน เงินปันผล และทำประกันชีวิต/ฌาปนกิจสงเคราะห์</p><p><b>เงินกู้สามัญ:</b> ไม่มีผู้ค้ำ บุคคลค้ำประกัน พัฒนาชีวิต ส่งเสริมผู้ค้ำประกัน สภาพคล่อง และรวมหนี้</p><p><b>เงินกู้พิเศษ:</b> เช่น เคหะสถาน ยานพาหนะ และการลงทุนประกอบอาชีพ</p></div></article>
-        <article class="card p-5"><h2 class="mb-3 text-lg font-bold text-orange-700">3. วงเงินและระยะเวลาเด่น</h2><ul class="list-disc space-y-2 pl-5 text-sm leading-6"><li>เงินกู้ฉุกเฉินทั่วไป: 2 เท่าของเงินเดือน ไม่เกิน 100,000 บาท และไม่เกิน 90% ของทุนเรือนหุ้น</li><li>เงินกู้ฉุกเฉินเพื่อประกันชีวิต/ฌาปนกิจสงเคราะห์: ไม่เกิน 300,000 บาท</li><li>เงินกู้พิเศษ: ไม่เกิน 5,000,000 บาท หรือตามประเภทกลุ่มสมาชิก</li><li>ระยะชำระเงินกู้สูงสุดทั่วไป 360 งวด และเงินกู้พิเศษไถ่ถอน 480 งวด</li></ul></article>
+        <article class="card p-5"><h2 class="mb-3 text-lg font-bold text-orange-700">3. วงเงินและระยะเวลาเด่น</h2><ul class="list-disc space-y-2 pl-5 text-sm leading-6"><li>เงินกู้ฉุกเฉินทั่วไป: 2 เท่าของเงินเดือน ไม่เกิน 100,000 บาท และไม่เกิน 90% ของทุนเรือนหุ้น</li><li>เงินกู้ฉุกเฉินเพื่อประกันชีวิต/ฌาปนกิจสงเคราะห์: ไม่เกิน 300,000 บาท</li><li>เงินกู้พิเศษ: ข้าราชการ ลูกจ้างประจำ และเจ้าหน้าที่สหกรณ์ไม่เกิน 5,500,000 บาท; พนักงานราชการไม่เกิน 3,000,000 บาท; กลุ่ม พกส./ลูกจ้างชั่วคราว/เจ้าหน้าที่ร้านสหกรณ์ ไม่เกิน 2,500,000 บาท</li><li>ระยะชำระเงินกู้เป็นไปตามหมวด 7 ของระเบียบและข้อกำหนดอายุ/เกษียณตามกลุ่มสมาชิก</li></ul></article>
         <article class="card p-5"><h2 class="mb-3 text-lg font-bold text-orange-700">4. ดอกเบี้ย หลักประกัน และการชำระหนี้</h2><ul class="list-disc space-y-2 pl-5 text-sm leading-6"><li>ดอกเบี้ยไม่เกิน 15% ต่อปี โดยประกาศเป็นคราว และคำนวณรายวันตามเงินต้นคงเหลือ</li><li>เงินกู้ฉุกเฉินโดยทั่วไปไม่ต้องมีหลักประกันอื่นนอกหนังสือกู้</li><li>เงินกู้สามัญมีผู้ค้ำประกันตามกลุ่มและวงเงิน กำหนดไม่เกิน 5 คนต่อผู้กู้หนึ่งราย</li><li>เงินกู้พิเศษใช้ที่ดิน ห้องชุด หรือหลักทรัพย์ตามเกณฑ์ของสหกรณ์</li><li>เมื่อค้างชำระถึง 2 เดือนหรือผิดนัด 3 ครั้ง อาจเรียกคืนเงินกู้ทั้งจำนวนพร้อมดอกเบี้ยทันที</li></ul></article>
       </div>
       <div class="mt-6 rounded-xl border border-orange-200 bg-orange-50 p-5">
@@ -156,7 +157,7 @@
           </div>
           <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <button id="retryButton" type="button" class="hidden rounded-lg border border-orange-300 px-5 py-3 font-bold text-orange-700 hover:bg-orange-50">กลับไปทบทวนเนื้อหาและทำแบบทดสอบใหม่</button>
-            <button id="showCertificate" type="button" class="hidden rounded-lg bg-orange-500 px-5 py-3 font-bold text-white hover:bg-orange-600">พิมพ์เอกสารรับรอง (PDF / Print)</button>
+            <button id="showCertificate" type="button" class="hidden rounded-lg bg-orange-500 px-5 py-3 font-bold text-white hover:bg-orange-600">พิมพ์เอกสารรับรองผลการศึกษาเรียนรู้ (PDF / Print)</button>
           </div>
         </article>
       </div>
@@ -187,9 +188,10 @@
             <p>วันที่ผ่านการประเมิน: <b id="certDate"></b></p>
             <p>รหัสอ้างอิงใบรับรอง: <b id="certCode" class="text-orange-700"></b></p>
           </div>
-          <div class="mx-auto mt-14 grid max-w-xl grid-cols-2 gap-12 text-sm">
-            <div><div class="h-16 border-b border-slate-400"></div><p class="mt-2 font-semibold">ลงชื่อผู้จัดการ</p><p class="text-slate-500">(เว้นที่สำหรับลายเซ็น)</p></div>
-            <div><div class="h-16 border-b border-slate-400"></div><p class="mt-2 font-semibold">ลงชื่อประธานกรรมการ</p><p class="text-slate-500">(เว้นที่สำหรับลายเซ็น)</p></div>
+          <div class="mx-auto mt-16 max-w-md text-sm">
+            <div class="mx-auto h-16 max-w-xs border-b border-slate-400"></div>
+            <p class="mt-2 font-semibold">ประธานกรรมการ</p>
+            <p class="mt-2 font-semibold">สหกรณ์ออมทรัพย์โรงพยาบาลมหาราชนครราชสีมา จำกัด</p>
           </div>
         </div>
       </article>
@@ -210,7 +212,7 @@
       {topic:"สิทธิเงินกู้สามัญ", text:"สมาชิกกลุ่มข้าราชการ ลูกจ้างประจำ และเจ้าหน้าที่สหกรณ์ ที่เป็นสมาชิกเกิน 6 เดือน มีสิทธิเงินกู้สามัญสูงสุดเท่าใด", options:["80 เท่าของเงินเดือน ไม่เกิน 3,500,000 บาท","60 เท่าของเงินเดือน ไม่เกิน 2,500,000 บาท","50 เท่าของเงินเดือน ไม่เกิน 1,500,000 บาท","40 เท่าของเงินเดือน ไม่เกิน 1,000,000 บาท"], answer:0},
       {topic:"ดอกเบี้ย", text:"อัตราดอกเบี้ยเงินกู้ของสหกรณ์กำหนดให้เรียกเก็บได้ไม่เกินเท่าใดต่อปี", options:["10%","12%","15%","18%"], answer:2},
       {topic:"เงินกู้เงินปันผล", text:"เงินกู้เพื่อเหตุฉุกเฉินเงินปันผลกู้ได้ไม่เกินร้อยละเท่าใดของเงินปันผลที่ได้รับในปีที่ผ่านมา โดยไม่รวมเงินเฉลี่ยคืน", options:["30%","40%","50%","60%"], answer:2},
-      {topic:"วงเงินเงินกู้พิเศษ", text:"เงินกู้พิเศษทั่วไปมีวงเงินสูงสุดเท่าใด เว้นแต่กลุ่มพนักงานราชการและลูกจ้างชั่วคราวตามเงื่อนไขที่ระบุ", options:["2,500,000 บาท","3,500,000 บาท","5,000,000 บาท","10,000,000 บาท"], answer:2},
+      {topic:"วงเงินเงินกู้พิเศษ", text:"ในโครงการเงินกู้สามัญเพื่อการรวมหนี้ กลุ่มข้าราชการ ลูกจ้างประจำ และเจ้าหน้าที่สหกรณ์มีสิทธิกู้ไม่เกินวงเงินเท่าใด", options:["2,500,000 บาท","3,000,000 บาท","5,500,000 บาท","10,000,000 บาท"], answer:2},
       {topic:"หลักประกันฉุกเฉิน", text:"เงินกู้เพื่อเหตุฉุกเฉินนอกจากหนังสือกู้แล้ว โดยทั่วไปมีข้อกำหนดหลักประกันอย่างไร", options:["ต้องมีที่ดินค้ำประกัน","ต้องมีผู้ค้ำประกันอย่างน้อย 2 คน","ไม่ต้องมีหลักประกันอื่น","ต้องมีหลักทรัพย์จำนอง"], answer:2},
       {topic:"อายุชำระหนี้", text:"กำหนดให้ส่งงวดเงินกู้เดือนสุดท้ายเมื่ออายุครบเท่าใด หรือเมื่อเกษียณอายุราชการ", options:["55 ปี","60 ปี","65 ปี","70 ปี"], answer:1}
     ];
@@ -313,7 +315,7 @@
       participant.score=score; participant.percent=percent; participant.passed=passed;
       participant.completedAt=new Date();
       if(passed) {
-        participant.certificateCode=`MNRH-2570-${Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,"X")}`;
+        participant.certificateCode=`Coop-MNRH-2570-${crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().slice(-4).padStart(4,"X")}`;
       }
       setStep(4); showView("resultView");
       document.getElementById("resultScore").textContent=score;
@@ -325,9 +327,9 @@
         ? '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>'
         : '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg>';
       document.getElementById("resultIcon").className=`mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full ${passed?"bg-green-100":"bg-red-100"}`;
-      document.getElementById("retryButton").classList.toggle("hidden",passed);
+      document.getElementById("retryButton").classList.remove("hidden");
       document.getElementById("showCertificate").classList.toggle("hidden",!passed);
-      document.getElementById("printTop").classList.toggle("hidden",!passed);
+      document.getElementById("printTop").classList.add("hidden");
       const wrong=quizQuestions.map((q,index)=>answers[index]!==q.answer?{topic:q.topic,text:q.text}:null).filter(Boolean);
       const reviewSection=document.getElementById("reviewSection");
       if(!passed && wrong.length){
@@ -335,10 +337,15 @@
         document.getElementById("reviewList").innerHTML=wrong.map(item=>`<li><b>${item.topic}:</b> ${item.text}</li>`).join("");
       }else reviewSection.classList.add("hidden");
 
-      if(passed) submitToGoogleSheets();
+      submitToGoogleSheets();
     }
 
     document.getElementById("retryButton").addEventListener("click",()=>{
+      document.getElementById("learnConfirm").checked=false;
+      document.getElementById("printTop").classList.add("hidden");
+      const startButton=document.getElementById("startQuiz");
+      startButton.disabled=true;
+      startButton.className="mt-4 w-full rounded-lg bg-slate-300 px-5 py-3.5 font-bold text-white md:w-auto md:min-w-72";
       setStep(2); showView("learningView");
     });
     document.getElementById("showCertificate").addEventListener("click",()=>{
@@ -362,9 +369,9 @@
     document.getElementById("printTop").addEventListener("click",()=>window.print());
     loadLogo();
 
-    // ตั้งค่าตัวแปร GOOGLE_SHEETS_WEBHOOK_URL จาก Apps Script Web App แล้ว uncomment บล็อก fetch ภายในฟังก์ชัน submitToGoogleSheets หากต้องการบันทึกผล
+    // ตั้งค่า GOOGLE_SHEETS_WEBHOOK_URL จาก Apps Script Web App เพื่อเปิดการส่งผล
     function submitToGoogleSheets() {
-      const GOOGLE_SHEETS_WEBHOOK_URL = "";
+      const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby2nCWqw0GCMcN2k7tWMLtL0U-5lg5_VHbWA-chymBkb0jypEWPl6cvaHNXBK9vjnu-ow/exec";
       if(!GOOGLE_SHEETS_WEBHOOK_URL) return;
       const payload={
         datetime:participant.completedAt.toISOString(),

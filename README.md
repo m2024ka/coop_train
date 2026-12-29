@@ -12,15 +12,14 @@
 5. เลือก **Deploy from a branch**, เลือก branch `main` และโฟลเดอร์ `/ (root)` แล้วกด Save
 6. เข้าใช้งานจาก URL `https://<username>.github.io/<repository-name>/`
 
-## เชื่อมต่อ Google Sheets แบบไม่เก็บข้อมูลบนเว็บไซต์
+## เชื่อมต่อ Google Sheets
 
-ตัวเชื่อมในส่วนท้ายของ `index.html` เตรียมไว้ให้ แต่ยังปิดใช้งานเพื่อความปลอดภัย
+ระบบเตรียมตัวเชื่อมสำหรับส่งผลทั้งผู้ผ่านและผู้ไม่ผ่านไปบันทึกใน Google Sheetsไว้ในฟังก์ชัน `submitToGoogleSheets()` ของ `index.html` แต่ปิดใช้งานเริ่มต้นด้วย `GOOGLE_SHEETS_WEBHOOK_URL = ""`
 
 1. สร้าง Google Sheet และเพิ่มหัวตาราง เช่น `วันที่เวลา`, `ชื่อ`, `รหัสพนักงาน`, `หน่วยงาน`, `เบอร์โทร`, `คะแนน`, `เปอร์เซ็นต์`, `สถานะ`, `รหัสใบรับรอง`
 2. ใน Google Sheets เปิด **Extensions > Apps Script**
 3. ใส่ Web App ตามตัวอย่างด้านล่างและ Deploy แบบ **Execute as: Me**, **Who has access: Anyone**
 4. นำ Web App URL มาใส่ในตัวแปร `GOOGLE_SHEETS_WEBHOOK_URL`
-5. Uncomment โค้ด `fetch(...)` ในฟังก์ชัน `submitToGoogleSheets`
 
 ```javascript
 function doPost(e) {
